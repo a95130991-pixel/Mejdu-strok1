@@ -2,7 +2,7 @@
 import os
 import requests
 
-BOT_TOKEN = os.environ["9093574129:AAE97iOfZWmsHALxIZnw_zVtCF92ZcwE3ug"]
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
 
 def post_meme():
