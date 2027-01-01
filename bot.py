@@ -10,7 +10,8 @@ def post_meme():
         "https://meme-api.com/gimme/wholesomememes",
         timeout=20
     )
-    response.raise_for_status()
+    print("Ответ Telegram:", result.text)
+result.raise_for_status()
 
     meme = response.json()
 
