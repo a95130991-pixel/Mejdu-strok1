@@ -1,24 +1,27 @@
 
 import os
 import requests
-import random
+from openai import OpenAI
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
-POSTS = [
-    "😂 Когда решил лечь пораньше, но телефон думает иначе.",
-    "💭 Иногда лучший ответ — просто улыбнуться и идти дальше.",
-    "😂 Мой план на день: сделать всё. Мой результат: отдохнуть.",
-    "✨ Не всё, что происходит, нужно объяснять. Иногда достаточно жить.",
-    "😂 Уровень моей продуктивности сегодня: открыл список дел и устал.",
-    "💭 Маленькие шаги тоже приближают к большим целям.",
-    "😂 Когда сказал «сейчас» и сам не знаешь, когда именно.",
-    "✨ Пусть сегодня случится что-нибудь хорошее."
-]
+def create_post():
+    response = client.responses.create(
+        model="gpt-4.1-mini",
+        input=(
+            "Придумай один оригинальный короткий пост "
+            "на русском языке для Telegram-канала «Между Строк». "
+            "Чередуй юмор, жизненные мысли, иронию и интересные наблюдения. "
+            "Не используй хештеги. Не повторяй известные цитаты. "
+            "Верни только текст поста."
+        )
+    )
+    return response.output_text.strip()
 
 def post_meme():
-    text = random.choice(POSTS)
+    text = create_post()
 
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
